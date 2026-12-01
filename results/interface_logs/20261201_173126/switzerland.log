@@ -1,0 +1,109 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 54a7af5f-f480-412b-954e-c6283b78c402
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message ee70f577-790a-44f6-97b9-826fd2f61085
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 49408a3d-3168-42c4-adfc-d866fcfbb9b0
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 0e7b5d87-24d7-472e-bb1f-b3c22c496237
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 692ab0ef-65fb-40b9-91c9-c7792246cc61
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 6db175bb-eae7-4d96-8d3b-9a1a6a74db08
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message ac5bd8fc-a611-4e1c-8289-a48f542fffc1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message b61e5208-4840-48d4-bf4a-43a33f3fd731
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 3cb23b5b-4c02-4332-b4f6-2316c93752e0
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 10392ab8-ca8d-467b-8231-4c9a04491fcf
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 4b596c1f-8fe7-4500-86a2-a60445e33616
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 7c49b2c6-3f9a-4b04-b87c-74b0b70e2c85
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 7ebe4553-08fa-4bb9-a715-44678e9f195d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5ab53eeb-62b0-4430-9aa1-962b4fb0832d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 02079c37-782c-4050-8448-01092671b992
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5f123d8e-585c-47d8-8d91-59a12c00a9ee
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 2230fa8f-97fe-4474-8667-390db70abbe1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message c954f00c-1735-4a3a-8f68-862bd1cac3cc
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message bef0d28a-575a-40b3-bbf2-6685ac6cebc9
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 3ad2ac25-95df-4778-9fc8-797a16b49689
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: reconnect message 7c812ffc-4bd5-4343-8717-2753ac263623
+[92mINFO [0m:      Disconnect and shut down
+
+============================================================
+CLIENT : SWITZERLAND
+============================================================
+Train total : 78
+Train normal : 5
+Train anormal : 73
+Validation totale : 20
+Validation normale : 1
+Nombre de caractéristiques : 26
+
+Connexion au serveur Flower...
+[SWITZERLAND] Round 1 | Loss : 0.815124
+[SWITZERLAND] Round 2 | Loss : 0.809211
+[SWITZERLAND] Round 3 | Loss : 0.804094
+[SWITZERLAND] Round 4 | Loss : 0.799683
+[SWITZERLAND] Round 5 | Loss : 0.796321
+[SWITZERLAND] Round 6 | Loss : 0.793535
+[SWITZERLAND] Round 7 | Loss : 0.791352
+[SWITZERLAND] Round 8 | Loss : 0.790221
+[SWITZERLAND] Round 9 | Loss : 0.790037
+[SWITZERLAND] Round 10 | Loss : 0.790950
+[SWITZERLAND] Round 11 | Loss : 0.791311
+[SWITZERLAND] Round 12 | Loss : 0.793034
+[SWITZERLAND] Round 13 | Loss : 0.794612
+[SWITZERLAND] Round 14 | Loss : 0.796373
+[SWITZERLAND] Round 15 | Loss : 0.798817
+[SWITZERLAND] Round 16 | Loss : 0.801113
+[SWITZERLAND] Round 17 | Loss : 0.804105
+[SWITZERLAND] Round 18 | Loss : 0.806489
+[SWITZERLAND] Round 19 | Loss : 0.808193
+[SWITZERLAND] Round 20 | Loss : 0.809011

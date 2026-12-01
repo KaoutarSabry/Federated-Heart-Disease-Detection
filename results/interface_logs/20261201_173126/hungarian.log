@@ -1,0 +1,109 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message ad12b218-2152-4da7-8cf7-e87266de97ad
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message ce7aa06e-a41f-43f1-86f6-d42ecec28603
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 67248191-a39f-42de-9cc7-6d3cedaa0cdb
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5134ff22-ed1d-4468-909a-ca912be6f76e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 6cfd32c4-8c54-48dc-b0a8-3e1499f61538
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 0f8dc9a4-c5ad-460b-bed0-2c05101cd508
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message ee6e434a-0344-4d85-bb59-482124f67c7c
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message fdfb7348-2972-4c6c-a408-cce520f2650d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message b0f7fa9c-afdc-4771-80c9-8194b88d14a1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 08ce9aac-5a0d-4cff-90d9-b899c4451624
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message cf68863b-2285-478d-98b8-02ec122af201
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 52192d91-8097-4a51-97d8-20a99c0d2a30
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 010a8ad1-36cc-4c86-b63c-14d220d7baa1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 0d049b59-4963-470b-a490-50939bf69fb3
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message b53fa72c-fac0-496e-91e0-bc5c2e7aec20
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 82785dc6-9601-4211-9f4b-8de7f27cb59a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message f46e5f23-8778-43a5-9163-9f155e42e6dd
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 378137b6-2935-415f-9c8a-acb33c06705a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 38b7eb18-f69a-463c-af41-ec1bd7fed958
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message de7acc5e-b371-4131-a992-a48cd8a4da1c
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: reconnect message 63ecf3a0-8549-405b-b83b-035462ff4d44
+[92mINFO [0m:      Disconnect and shut down
+
+============================================================
+CLIENT : HUNGARIAN
+============================================================
+Train total : 188
+Train normal : 120
+Train anormal : 68
+Validation totale : 47
+Validation normale : 30
+Nombre de caractéristiques : 26
+
+Connexion au serveur Flower...
+[HUNGARIAN] Round 1 | Loss : 0.393678
+[HUNGARIAN] Round 2 | Loss : 0.382839
+[HUNGARIAN] Round 3 | Loss : 0.372996
+[HUNGARIAN] Round 4 | Loss : 0.363461
+[HUNGARIAN] Round 5 | Loss : 0.354455
+[HUNGARIAN] Round 6 | Loss : 0.345866
+[HUNGARIAN] Round 7 | Loss : 0.337661
+[HUNGARIAN] Round 8 | Loss : 0.330001
+[HUNGARIAN] Round 9 | Loss : 0.322307
+[HUNGARIAN] Round 10 | Loss : 0.314611
+[HUNGARIAN] Round 11 | Loss : 0.306714
+[HUNGARIAN] Round 12 | Loss : 0.298849
+[HUNGARIAN] Round 13 | Loss : 0.290567
+[HUNGARIAN] Round 14 | Loss : 0.282484
+[HUNGARIAN] Round 15 | Loss : 0.273932
+[HUNGARIAN] Round 16 | Loss : 0.265863
+[HUNGARIAN] Round 17 | Loss : 0.257701
+[HUNGARIAN] Round 18 | Loss : 0.250064
+[HUNGARIAN] Round 19 | Loss : 0.242618
+[HUNGARIAN] Round 20 | Loss : 0.235762

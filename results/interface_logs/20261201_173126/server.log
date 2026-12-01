@@ -1,0 +1,341 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.server.start_server() is deprecated.
+	Instead, use the `flower-superlink` CLI command to start a SuperLink as shown below:
+
+		$ flower-superlink --insecure
+
+	To view usage and all available options, run:
+
+		$ flower-superlink --help
+
+	Using `start_server()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      Starting Flower server, config: num_rounds=20, no round_timeout
+[92mINFO [0m:      Flower ECE: gRPC server running (20 rounds), SSL is disabled
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      Evaluation returned no results (`None`)
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 20 round(s) in 12.53s
+[92mINFO [0m:      
+=================================================================
+SERVEUR FEDERE - HEART DISEASE
+=================================================================
+Nombre de clients : 4
+Nombre de rounds : 20
+Adresse : 127.0.0.1:8080
+Architecture : 26 -> 16 -> 8 -> 16 -> 26
+Strategie : Federated Averaging (FedAvg)
+
+En attente des quatre clients...
+
+
+=================================================================
+AGREGATION DU ROUND 1
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 1
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 2
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 2
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 3
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 3
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 4
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 4
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 5
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 5
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 6
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 6
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 7
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 7
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 8
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 8
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 9
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 9
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 10
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 10
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 11
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 11
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 12
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 12
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 13
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 13
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 14
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 14
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 15
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 15
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 16
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 16
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 17
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 17
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 18
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 18
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 19
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 19
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+AGREGATION DU ROUND 20
+=================================================================
+Clients ayant répondu : 4
+Echecs : 0
+
+MODELE GLOBAL SAUVEGARDE !
+Round : 20
+Chemin : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth
+
+=================================================================
+ENTRAINEMENT FEDERE TERMINE
+=================================================================
+Modele global disponible : C:\Users\Hp\Federated_Learning_Heart_Disease\models\global_autoencoder.pth

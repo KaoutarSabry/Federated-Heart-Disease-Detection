@@ -1,0 +1,109 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message ffbba30f-78e6-4100-907f-6a6b733957dc
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 74ba5ed1-ee52-4080-9c14-940cb572d068
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message fca5f9da-56ba-4fb9-be45-0f4a1464813b
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 188296ce-092c-4731-8ebf-b0817d09e31f
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 2b5cf640-3808-4963-8be3-fe683317cf68
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message a6a64ae6-6a00-4344-b268-ad2df3f01004
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message f644048a-cfd3-47b1-99ec-59b368eb04ca
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 58d81fb2-b2f9-4294-89c5-74a203b71d75
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message a41e66b2-db00-4e05-8c8b-818f755e89d5
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5515e0e6-a993-4ecb-9354-55d6f37307e4
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 7b4f936b-d357-4aca-8058-ad0a4a8553f5
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message cc846e72-ee95-4719-9136-542aceb993bf
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 8c5f5958-b0f8-4dd4-bdec-cdcd4e434a5d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message c2d7d0a9-7231-40c0-ada1-c11d871a329a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 25add747-8528-4a1a-b1f0-c13fc5f162c1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 4110e0ed-7575-4c72-ab99-0d4d154938f7
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 1415e088-e0e3-4b8f-85df-a08dfda9a78f
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message f9327fd3-5618-4194-927b-872420b31f57
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 74f7aa90-7c0e-41e5-a554-e0c56fbe0367
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message b5be8809-50c7-46a1-bd89-64a64ff9166d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: reconnect message b208975f-72f6-4af1-90f8-7bbb301f34d4
+[92mINFO [0m:      Disconnect and shut down
+
+============================================================
+CLIENT : VA
+============================================================
+Train total : 128
+Train normal : 33
+Train anormal : 95
+Validation totale : 32
+Validation normale : 8
+Nombre de caractéristiques : 26
+
+Connexion au serveur Flower...
+[VA] Round 1 | Loss : 0.395040
+[VA] Round 2 | Loss : 0.393521
+[VA] Round 3 | Loss : 0.392415
+[VA] Round 4 | Loss : 0.391697
+[VA] Round 5 | Loss : 0.391465
+[VA] Round 6 | Loss : 0.391598
+[VA] Round 7 | Loss : 0.391949
+[VA] Round 8 | Loss : 0.392537
+[VA] Round 9 | Loss : 0.393290
+[VA] Round 10 | Loss : 0.394077
+[VA] Round 11 | Loss : 0.395150
+[VA] Round 12 | Loss : 0.396175
+[VA] Round 13 | Loss : 0.397593
+[VA] Round 14 | Loss : 0.398865
+[VA] Round 15 | Loss : 0.400407
+[VA] Round 16 | Loss : 0.401793
+[VA] Round 17 | Loss : 0.403188
+[VA] Round 18 | Loss : 0.404598
+[VA] Round 19 | Loss : 0.405341
+[VA] Round 20 | Loss : 0.406202

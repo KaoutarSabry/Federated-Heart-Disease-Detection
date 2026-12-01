@@ -1,0 +1,109 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 3b690a18-f3f7-49e4-a001-7f9e49f512a1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message f5f6a3e5-0f6a-42e6-a4f5-53d668aff509
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 48efd3cc-8f2d-4321-97d2-a4b7ef1eb95a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 3bf7b8ea-029a-4578-a067-c631f16b94f8
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5b8dc5f2-9d3a-48ae-8cfb-8ceff6bda106
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message e2666d44-86cf-49f4-9597-0c7332a678eb
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message c9bcfca3-7571-4f07-8ad6-5b6452f9a2c0
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 2fbb255b-7db3-41e5-9384-974afa5a6aa9
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 4536fe57-b14f-4671-994d-de002769ff1d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message fe81d7f7-2701-4030-ba3d-f702ee8a161d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 3a755152-248a-4e9f-8ab5-0b06c32f3cc0
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 6be29da5-c783-4240-8fc1-f928fc055a4d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 30505c79-bf80-498c-9106-cdad45e7ed0e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 72fe6bc7-e1a5-4700-8ab6-64e68f288673
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5f2cdb44-13ea-41c6-9589-30a067661ecf
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 26116f59-a55c-48cc-b2cd-6b90172e49cd
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5cead5ea-65fe-40a0-8eac-4d54427aae7c
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 07295e62-9bad-4431-952e-d2f6274bee34
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message e6873c57-05a2-4af5-b8f8-0e36acdba85e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5a39f5da-0161-4ddd-94c3-2a96b433722d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: reconnect message 033c6177-69d5-4ed5-b32d-017355f5f8b7
+[92mINFO [0m:      Disconnect and shut down
+
+============================================================
+CLIENT : CLEVELAND
+============================================================
+Train total : 193
+Train normal : 104
+Train anormal : 89
+Validation totale : 49
+Validation normale : 27
+Nombre de caractéristiques : 26
+
+Connexion au serveur Flower...
+[CLEVELAND] Round 1 | Loss : 0.654851
+[CLEVELAND] Round 2 | Loss : 0.644297
+[CLEVELAND] Round 3 | Loss : 0.634923
+[CLEVELAND] Round 4 | Loss : 0.626982
+[CLEVELAND] Round 5 | Loss : 0.619358
+[CLEVELAND] Round 6 | Loss : 0.612240
+[CLEVELAND] Round 7 | Loss : 0.605534
+[CLEVELAND] Round 8 | Loss : 0.599083
+[CLEVELAND] Round 9 | Loss : 0.593540
+[CLEVELAND] Round 10 | Loss : 0.587996
+[CLEVELAND] Round 11 | Loss : 0.582182
+[CLEVELAND] Round 12 | Loss : 0.576887
+[CLEVELAND] Round 13 | Loss : 0.571354
+[CLEVELAND] Round 14 | Loss : 0.566076
+[CLEVELAND] Round 15 | Loss : 0.560463
+[CLEVELAND] Round 16 | Loss : 0.555011
+[CLEVELAND] Round 17 | Loss : 0.549948
+[CLEVELAND] Round 18 | Loss : 0.544837
+[CLEVELAND] Round 19 | Loss : 0.540028
+[CLEVELAND] Round 20 | Loss : 0.535528
