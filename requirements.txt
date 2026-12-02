@@ -1,6 +1,16 @@
+# Federated learning
 flwr
-joblib
+torch
+
+# Data processing and machine learning
 numpy
 pandas
 scikit-learn
-torch
+joblib
+
+# Web interface
+streamlit
+
+# Interactive visualizations
+plotly
+graphviz
