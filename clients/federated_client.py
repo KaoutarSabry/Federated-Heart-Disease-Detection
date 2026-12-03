@@ -1,4 +1,5 @@
 
+import os
 import sys
 import numpy as np
 import torch
@@ -33,6 +34,7 @@ LOCAL_EPOCHS = 2
 LEARNING_RATE = 0.0005
 
 DEVICE = torch.device("cpu")
+SERVER_ADDRESS = os.getenv("SERVER_ADDRESS", "127.0.0.1:8080")
 
 CLIENTS = [
     "cleveland",
@@ -391,10 +393,9 @@ def main():
     print("\nConnexion au serveur Flower...")
 
     fl.client.start_client(
-        server_address="127.0.0.1:8080",
+        server_address=SERVER_ADDRESS,
         client=client.to_client()
     )
-
 
 if __name__ == "__main__":
     main()

@@ -1,4 +1,5 @@
 
+import os
 import sys
 import numpy as np
 import torch
@@ -28,7 +29,7 @@ LATENT_DIM = 8
 NUM_ROUNDS = 20
 NUM_CLIENTS = 4
 
-SERVER_ADDRESS = "127.0.0.1:8080"
+SERVER_ADDRESS = os.getenv("SERVER_ADDRESS", "127.0.0.1:8080")
 
 MODEL_DIR = BASE_DIR / "models"
 
