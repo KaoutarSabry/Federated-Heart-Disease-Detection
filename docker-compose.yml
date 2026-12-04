@@ -1,0 +1,61 @@
+services:
+  server:
+    image: cardiofed:latest
+    command: python -m server.server
+    environment:
+      - SERVER_ADDRESS=0.0.0.0:8080
+    volumes:
+      - ./models:/app/models
+    networks: [cardiofed-net]
+
+  client-cleveland:
+    image: cardiofed:latest
+    command: python -m clients.federated_client cleveland
+    environment:
+      - SERVER_ADDRESS=server:8080
+    depends_on: [server]
+    restart: on-failure
+    networks: [cardiofed-net]
+
+  client-hungarian:
+    image: cardiofed:latest
+    command: python -m clients.federated_client hungarian
+    environment:
+      - SERVER_ADDRESS=server:8080
+    depends_on: [server]
+    restart: on-failure
+    networks: [cardiofed-net]
+
+  client-switzerland:
+    image: cardiofed:latest
+    command: python -m clients.federated_client switzerland
+    environment:
+      - SERVER_ADDRESS=server:8080
+    depends_on: [server]
+    restart: on-failure
+    networks: [cardiofed-net]
+
+  client-va:
+    image: cardiofed:latest
+    command: python -m clients.federated_client va
+    environment:
+      - SERVER_ADDRESS=server:8080
+    depends_on: [server]
+    restart: on-failure
+    networks: [cardiofed-net]
+
+  interface:
+    image: cardiofed:latest
+    command: >
+      python -m streamlit run interface/app.py
+      --server.address=0.0.0.0 --server.port=8501
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models:ro
+    networks: [cardiofed-net]
+    profiles: ["app"]
+
+networks:
+  cardiofed-net:
+    driver: bridge
