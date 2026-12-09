@@ -9,28 +9,28 @@ CardioFed AI est une application expérimentale de détection des anomalies card
 
 # Sommaire
 
-1. Présentation du projet
-2. Objectifs
-3. Technologies utilisées
-4. Jeux de données
-5. Préparation et prétraitement des données
-6. Architecture du système
-7. Modèle de détection des anomalies
-8. Apprentissage fédéré avec Flower
-9. Interface utilisateur Streamlit
-10. Résultats expérimentaux
-11. Coûts de communication
-12. Déploiement avec Docker
-13. Structure du projet
-14. Installation locale
-15. Lancement de l'interface Streamlit
-16. Reproduction de l'apprentissage fédéré
-17. Évaluation et tests
-18. Exécution avec Docker Compose
-19. Persistance des modèles et des résultats
-20. Limites et perspectives
-21. Équipe et contributions
-22. Avertissement
+1. [Présentation du projet](#1-présentation-du-projet)
+2. [Objectifs](#2-objectifs)
+3. [Technologies utilisées](#3-technologies-utilisées)
+4. [Jeux de données](#4-jeux-de-données)
+5. [Préparation et prétraitement](#5-préparation-et-prétraitement)
+6. [Architecture du système](#6-architecture-du-système)
+7. [Modèle de détection](#7-modèle-de-détection)
+8. [Apprentissage fédéré avec Flower](#8-apprentissage-fédéré-avec-flower)
+9. [Interface utilisateur Streamlit](#9-interface-utilisateur-streamlit)
+10. [Résultats expérimentaux](#10-résultats-expérimentaux)
+11. [Coûts de communication](#11-coûts-de-communication)
+12. [Déploiement Docker](#12-déploiement-docker)
+13. [Structure du projet](#13-structure-du-projet)
+14. [Installation locale](#14-installation-locale)
+15. [Lancement de Streamlit](#15-lancement-de-streamlit)
+16. [Reproduction de l'apprentissage fédéré](#16-reproduction-de-lapprentissage-fédéré)
+17. [Évaluation et tests](#17-évaluation-et-tests)
+18. [Exécution avec Docker Compose](#18-exécution-avec-docker-compose)
+19. [Persistance des modèles et des résultats](#19-persistance-des-modèles-et-des-résultats)
+20. [Limites et perspectives](#20-limites-et-perspectives)
+21. [Équipe et contributions](#21-équipe-et-contributions)
+22. [Avertissement](#22-avertissement)
 
 ---
 
