@@ -1,180 +1,216 @@
-﻿# CardioFed AI â€” DÃ©tection des anomalies cardiaques par apprentissage fÃ©dÃ©rÃ©
+﻿# CardioFed AI — Détection des anomalies cardiaques par apprentissage fédéré
 
-**Projet universitaire â€” Master d'Excellence ADIA**
-**Module : SystÃ¨mes distribuÃ©s â€” AnnÃ©e universitaire 2026**
+**Projet universitaire — Master d'Excellence ADIA**  
+**Module : Systèmes distribués — Année universitaire 2026**
 
-CardioFed AI est une application expÃ©rimentale de dÃ©tection des anomalies cardiaques reposant sur l'apprentissage fÃ©dÃ©rÃ© (*Federated Learning*). Le projet combine PyTorch, Flower, Streamlit et Docker afin de concevoir, entraÃ®ner, Ã©valuer et dÃ©ployer un modÃ¨le global Ã  partir de quatre clients distribuÃ©s.
+CardioFed AI est une application expérimentale de détection des anomalies cardiaques reposant sur l'apprentissage fédéré (_Federated Learning_). Le projet combine PyTorch, Flower, Streamlit et Docker afin de concevoir, entraîner, évaluer et déployer un modèle global à partir de quatre clients distribués.
 
 ---
 
-## Sommaire
+# Sommaire
 
-1. PrÃ©sentation du projet
+1. Présentation du projet
 2. Objectifs
-3. Technologies utilisÃ©es
-4. Jeux de donnÃ©es
-5. PrÃ©paration et prÃ©traitement
-6. Architecture du systÃ¨me
-7. ModÃ¨le de dÃ©tection
-8. Apprentissage fÃ©dÃ©rÃ©
-9. Interface utilisateur
-10. RÃ©sultats expÃ©rimentaux
-11. CoÃ»ts de communication
-12. DÃ©ploiement Docker
+3. Technologies utilisées
+4. Jeux de données
+5. Préparation et prétraitement des données
+6. Architecture du système
+7. Modèle de détection des anomalies
+8. Apprentissage fédéré avec Flower
+9. Interface utilisateur Streamlit
+10. Résultats expérimentaux
+11. Coûts de communication
+12. Déploiement avec Docker
 13. Structure du projet
 14. Installation locale
-15. Lancement de Streamlit
-16. Reproduction de l'apprentissage fÃ©dÃ©rÃ©
-17. Ã‰valuation et tests
-18. ExÃ©cution avec Docker Compose
-19. Persistance des modÃ¨les et rÃ©sultats
+15. Lancement de l'interface Streamlit
+16. Reproduction de l'apprentissage fédéré
+17. Évaluation et tests
+18. Exécution avec Docker Compose
+19. Persistance des modèles et des résultats
 20. Limites et perspectives
-21. Ã‰quipe et contributions
+21. Équipe et contributions
 22. Avertissement
 
 ---
 
-## 1. PrÃ©sentation du projet
+# 1. Présentation du projet
 
-L'objectif de CardioFed AI est d'entraÃ®ner un modÃ¨le de dÃ©tection d'anomalies sur plusieurs clients distribuÃ©s sans transfÃ©rer leurs fichiers de donnÃ©es brutes au serveur central pendant l'entraÃ®nement fÃ©dÃ©rÃ©.
+CardioFed AI est un prototype universitaire de détection des anomalies cardiaques basé sur l'apprentissage fédéré.
 
-Le systÃ¨me repose sur quatre clients reprÃ©sentant quatre Ã©tablissements du jeu de donnÃ©es UCI Heart Disease.
+L'objectif principal est d'entraîner un modèle de détection d'anomalies à partir de plusieurs clients distribués, sans centraliser leurs fichiers de données brutes pendant la phase d'entraînement fédéré.
 
-Chaque client effectue un entraÃ®nement local. Le serveur central utilise la stratÃ©gie FedAvg pour agrÃ©ger les paramÃ¨tres des modÃ¨les locaux et construire un modÃ¨le global.
-
-Ce modÃ¨le global est ensuite exploitÃ© par une application web interactive dÃ©veloppÃ©e avec Streamlit.
-
-Le projet intÃ¨gre Ã©galement Docker et Docker Compose pour faciliter l'exÃ©cution des composants dans des conteneurs indÃ©pendants.
-
-## 2. Objectifs
-
-- Concevoir une architecture d'apprentissage distribuÃ©e.
-- PrÃ©parer et rÃ©partir les donnÃ©es entre quatre clients.
-- DÃ©velopper un autoencodeur avec PyTorch.
-- Mettre en place un apprentissage fÃ©dÃ©rÃ© avec Flower.
-- AgrÃ©ger les paramÃ¨tres locaux avec FedAvg.
-- DÃ©tecter les observations potentiellement anormales.
-- Optimiser le seuil de dÃ©tection.
-- Ã‰valuer les performances individuelles et globales.
-- Ã‰tudier les coÃ»ts de communication.
-- DÃ©velopper une interface web avec Streamlit.
-- Conteneuriser les composants avec Docker.
-- Faciliter la reproductibilitÃ© des expÃ©riences.
-
-## 3. Technologies utilisÃ©es
-
-| Technologie | Utilisation |
-|---|---|
-| Python 3.12 | Langage principal |
-| PyTorch | Construction et entraÃ®nement du modÃ¨le |
-| Flower | Apprentissage fÃ©dÃ©rÃ© |
-| Scikit-learn | PrÃ©traitement et Ã©valuation |
-| NumPy | Calcul numÃ©rique |
-| Pandas | Traitement des donnÃ©es |
-| Joblib | Sauvegarde des prÃ©processeurs |
-| Streamlit | Interface utilisateur |
-| Plotly | Visualisations interactives |
-| Graphviz | Diagrammes |
-| Docker | Conteneurisation |
-| Docker Compose | Orchestration des services |
-| Git et GitHub | Gestion du code source |
-
-Les dÃ©pendances principales sont dÃ©finies dans `requirements.txt`. Les versions utilisÃ©es pour l'environnement Docker sont verrouillÃ©es dans `requirements-lock-docker.txt`.
-
-## 4. Jeux de donnÃ©es
-
-Le projet utilise le jeu de donnÃ©es public UCI Heart Disease.
-
-Source : https://archive.ics.uci.edu/dataset/45/heart+disease
-
-Les donnÃ©es sont rÃ©parties entre quatre clients :
+Le système repose sur quatre clients représentant quatre établissements du jeu de données UCI Heart Disease :
 
 - Cleveland
 - Hungarian
 - Switzerland
 - VA Long Beach
 
-La variable cible est transformÃ©e en classification binaire :
+Chaque client effectue un entraînement local sur ses propres données. Un serveur central utilise la stratégie FedAvg (_Federated Averaging_) pour agréger les paramètres des modèles locaux et construire un modèle global.
+
+Le modèle global est ensuite utilisé par une application web interactive développée avec Streamlit.
+
+Le projet intègre également Docker et Docker Compose afin de faciliter l'exécution des différents composants dans des conteneurs indépendants.
+
+# 2. Objectifs
+
+Les principaux objectifs du projet sont :
+
+- Concevoir une architecture d'apprentissage distribué.
+- Préparer et répartir les données entre quatre clients.
+- Développer un autoencodeur avec PyTorch.
+- Mettre en place un apprentissage fédéré avec Flower.
+- Agréger les paramètres locaux avec FedAvg.
+- Détecter les observations potentiellement anormales.
+- Optimiser le seuil de détection.
+- Évaluer les performances individuelles et globales.
+- Étudier les coûts de communication.
+- Développer une interface web interactive avec Streamlit.
+- Conteneuriser les composants avec Docker.
+- Faciliter la reproductibilité des expériences.
+
+# 3. Technologies utilisées
+
+| Technologie    | Utilisation                            |
+| -------------- | -------------------------------------- |
+| Python 3.12    | Langage principal                      |
+| PyTorch        | Construction et entraînement du modèle |
+| Flower         | Apprentissage fédéré                   |
+| Scikit-learn   | Prétraitement et évaluation            |
+| NumPy          | Calcul numérique                       |
+| Pandas         | Traitement des données                 |
+| Joblib         | Sauvegarde des préprocesseurs          |
+| Streamlit      | Interface utilisateur                  |
+| Plotly         | Visualisations interactives            |
+| Graphviz       | Diagrammes                             |
+| Docker         | Conteneurisation                       |
+| Docker Compose | Orchestration des services             |
+| Git et GitHub  | Gestion du code source                 |
+
+Les dépendances principales sont définies dans `requirements.txt`.
+
+Les dépendances utilisées pour la construction de l'image Docker sont verrouillées dans `requirements-lock-docker.txt`.
+
+# 4. Jeux de données
+
+Le projet utilise le jeu de données public **UCI Heart Disease**.
+
+Source : [UCI Heart Disease Dataset](https://archive.ics.uci.edu/dataset/45/heart+disease)
+
+Les données sont réparties entre quatre clients :
+
+- Cleveland
+- Hungarian
+- Switzerland
+- VA Long Beach
+
+La variable cible originale est transformée en classification binaire :
 
 - `0` : observation normale.
 - `1` : observation anormale.
 
-### RÃ©partition des donnÃ©es prÃ©parÃ©es
+## Répartition des données préparées
 
-| Ensemble | Nombre d'Ã©chantillons |
-|---|---:|
-| EntraÃ®nement | 587 |
-| Validation | 148 |
-| Test | 185 |
-| **Total** | **920** |
+| Ensemble     | Nombre d'échantillons |
+| ------------ | --------------------: |
+| Entraînement |                   587 |
+| Validation   |                   148 |
+| Test         |                   185 |
+| **Total**    |               **920** |
 
 Chaque observation contient 26 valeurs :
 
-- 13 caractÃ©ristiques mÃ©dicales prÃ©parÃ©es.
+- 13 caractéristiques médicales préparées.
 - 13 indicateurs de valeurs manquantes.
 
-## 5. PrÃ©paration et prÃ©traitement
+# 5. Préparation et prétraitement des données
 
-La prÃ©paration des donnÃ©es est organisÃ©e dans le dossier `preprocessing/`.
+La préparation des données est organisée dans le dossier `preprocessing/`.
 
-### `prepare_data.py`
+## 5.1. prepare_data.py
 
 Ce script assure :
 
 - La lecture des fichiers sources du dossier `dataset/`.
-- L'extraction des caractÃ©ristiques et de la cible.
+- L'extraction des caractéristiques et de la variable cible.
 - La transformation de la cible en deux classes.
-- La gÃ©nÃ©ration des fichiers CSV pour les quatre clients.
+- La génération des fichiers CSV pour les quatre clients.
 
-Les fichiers sont enregistrÃ©s dans `clients/<client>/heart_disease.csv`.
+Les fichiers sont enregistrés dans :
 
-### `prepare_clients.py`
+```text
+clients/<client>/heart_disease.csv
+```
 
-Ce script rÃ©alise :
+## 5.2. prepare_clients.py
 
-- Le nettoyage des donnÃ©es.
+Ce script réalise :
+
+- Le nettoyage des données.
 - Le traitement des valeurs manquantes.
-- La prÃ©paration des caractÃ©ristiques.
+- La préparation des caractéristiques.
 - La normalisation.
-- La crÃ©ation des indicateurs de valeurs manquantes.
-- La division en ensembles d'entraÃ®nement, de validation et de test.
-- La sauvegarde des donnÃ©es prÃ©parÃ©es.
+- La création des indicateurs de valeurs manquantes.
+- La division des données en ensembles d'entraînement, de validation et de test.
+- La sauvegarde des données préparées.
 
-Certaines valeurs Ã©gales Ã  zÃ©ro sont considÃ©rÃ©es comme manquantes :
+Certaines valeurs égales à zéro sont considérées comme manquantes dans les sources utilisées :
 
 - `chol` pour Switzerland et VA.
 - `trestbps` pour VA.
 
-Le prÃ©traitement produit 26 valeurs par observation.
+Le prétraitement produit 26 valeurs par observation.
 
-La rÃ©partition utilisÃ©e est de 64 % pour l'entraÃ®nement, 16 % pour la validation et 20 % pour le test.
+La répartition utilisée est :
 
-Les prÃ©processeurs sont sauvegardÃ©s dans `preprocessor.joblib` et les donnÃ©es numÃ©riques au format `.npy`.
+- 64 % pour l'entraînement.
+- 16 % pour la validation.
+- 20 % pour le test.
 
-### `verify_prepared.py`
+Les préprocesseurs sont sauvegardés dans `preprocessor.joblib` et les données numériques au format `.npy`.
 
-Ce script permet de vÃ©rifier les donnÃ©es prÃ©parÃ©es avant leur utilisation par les clients.
+Chaque client possède ses propres fichiers préparés :
 
-**Point mÃ©thodologique :** dans l'implÃ©mentation actuelle, la normalisation est calculÃ©e Ã  partir des donnÃ©es d'entraÃ®nement des quatre clients rÃ©unies. Le prÃ©traitement utilise donc des donnÃ©es regroupÃ©es avant la phase fÃ©dÃ©rÃ©e. Le systÃ¨me ne garantit pas une confidentialitÃ© complÃ¨te de bout en bout.
+```text
+clients/
+├── cleveland/
+│   └── prepared/
+├── hungarian/
+│   └── prepared/
+├── switzerland/
+│   └── prepared/
+└── va/
+    └── prepared/
+```
 
-## 6. Architecture du systÃ¨me
+## 5.3. verify_prepared.py
 
-Le systÃ¨me comprend quatre clients fÃ©dÃ©rÃ©s, un serveur central Flower et une interface Streamlit.
+Ce script permet de vérifier les données préparées avant leur utilisation par les clients fédérés.
+
+**Point méthodologique important :** dans l'implémentation actuelle, la normalisation est calculée à partir des données d'entraînement des quatre clients réunies. Le prétraitement utilise donc des données regroupées avant la phase fédérée. Le système ne garantit pas une confidentialité complète de bout en bout.
+
+# 6. Architecture du système
+
+Le système comprend quatre clients fédérés, un serveur central Flower et une interface Streamlit.
+
+## Architecture générale
 
 ```mermaid
 flowchart TB
-    subgraph Clients["QUATRE CLIENTS"]
-        C1["Cleveland"]
-        C2["Hungarian"]
-        C3["Switzerland"]
-        C4["VA"]
+    subgraph CLIENTS["Environnements clients"]
+        C1["Client Cleveland"]
+        C2["Client Hungarian"]
+        C3["Client Switzerland"]
+        C4["Client VA"]
     end
 
-    subgraph FL["APPRENTISSAGE FÃ‰DÃ‰RÃ‰"]
+    subgraph FED["Serveur central"]
         S["Serveur Flower"]
-        F["AgrÃ©gation FedAvg"]
-        M["ModÃ¨le global"]
-        S --> F --> M
+        A["Agrégation FedAvg"]
+        M["Modèle global PyTorch"]
+        S --> A
+        A --> M
     end
 
     C1 <--> S
@@ -182,363 +218,401 @@ flowchart TB
     C3 <--> S
     C4 <--> S
 
-    M --> I["Interface Streamlit"]
-    I --> P["PrÃ©diction"]
-    I --> D["Tableau de bord"]
-    I --> E["Ã‰valuation"]
+    M --> I["Application Streamlit"]
+    P["Préprocesseurs"] --> I
+    R["Résultats expérimentaux"] --> I
 ```
 
-### Configuration
+## Configuration expérimentale
 
-| ParamÃ¨tre | Valeur |
-|---|---|
-| Nombre de clients | 4 |
-| StratÃ©gie | FedAvg |
-| Rounds configurÃ©s | 20 |
-| Epochs locales par round | 2 |
-| Batch size | 16 |
-| Learning rate | 0.0005 |
-| Dimension d'entrÃ©e | 26 |
-| Dimension latente | 8 |
-| Communication | Flower / gRPC |
+| Paramètre                   | Valeur        |
+| --------------------------- | ------------- |
+| Nombre de clients           | 4             |
+| Stratégie d'agrégation      | FedAvg        |
+| Nombre de rounds configurés | 20            |
+| Epochs locales par round    | 2             |
+| Batch size                  | 16            |
+| Learning rate               | 0.0005        |
+| Dimension d'entrée          | 26            |
+| Dimension latente           | 8             |
+| Communication               | Flower / gRPC |
 
-## 7. ModÃ¨le de dÃ©tection
+# 7. Modèle de détection des anomalies
 
-Le modÃ¨le est un autoencodeur dÃ©veloppÃ© avec PyTorch dans `model/autoencoder.py`.
-
-### Architecture
+Le modèle utilisé est un autoencodeur (_Autoencoder_) développé avec PyTorch dans :
 
 ```text
-EntrÃ©e       Encodeur       Latent       DÃ©codeur       Sortie
+model/autoencoder.py
+```
+
+## Architecture du modèle
+
+```text
+Entrée       Encodeur       Latent       Décodeur       Sortie
 
   26    -->     16     -->     8     -->     16    -->     26
 ```
 
-Le modÃ¨le comporte 1 154 paramÃ¨tres.
+Le modèle comporte 1 154 paramètres.
 
-### Principe de fonctionnement
+## Principe de fonctionnement
 
-L'autoencodeur est entraÃ®nÃ© uniquement sur les observations normales.
+L'autoencodeur est entraîné uniquement sur les observations normales.
 
-Il apprend Ã  reconstruire les observations reÃ§ues. L'Ã©cart entre les valeurs initiales et les valeurs reconstruites est calculÃ© avec la fonction Mean Squared Error (MSE).
+Il apprend à reconstruire les observations reçues. L'écart entre les valeurs initiales et les valeurs reconstruites est calculé avec la fonction _Mean Squared Error (MSE)_.
 
-L'erreur de reconstruction reprÃ©sente le score d'anomalie.
+L'erreur de reconstruction représente le score d'anomalie.
 
-### Seuil de dÃ©tection
+Une erreur importante indique que l'observation s'éloigne des profils normaux appris par le modèle.
 
-Le seuil obtenu lors de l'expÃ©rience documentÃ©e est :
+## Seuil de détection
 
-`0.257748007774353`
+Le seuil obtenu lors de l'expérience documentée est :
 
-La dÃ©cision est prise selon la rÃ¨gle suivante :
+```text
+0.257748007774353
+```
 
-| Condition | DÃ©cision |
-|---|---|
-| Erreur â‰¤ seuil | Aucune anomalie dÃ©tectÃ©e |
-| Erreur > seuil | Anomalie dÃ©tectÃ©e |
+La décision est prise selon la règle suivante :
 
-## 8. Apprentissage fÃ©dÃ©rÃ© avec Flower
+| Condition      | Décision                 |
+| -------------- | ------------------------ |
+| Erreur ≤ seuil | Aucune anomalie détectée |
+| Erreur > seuil | Anomalie détectée        |
 
-L'apprentissage fÃ©dÃ©rÃ© est organisÃ© autour de deux fichiers principaux :
+Ce seuil correspond à l'expérience évaluée et doit être recalculé après un nouvel entraînement.
 
-- `server/server.py`
-- `clients/federated_client.py`
+# 8. Apprentissage fédéré avec Flower
 
-### Fonctionnement
+L'apprentissage fédéré est organisé autour de deux fichiers principaux :
 
-1. Le serveur initialise le modÃ¨le global.
+```text
+server/server.py
+clients/federated_client.py
+```
+
+## Fonctionnement
+
+1. Le serveur initialise le modèle global.
 2. Les quatre clients se connectent au serveur.
-3. Le serveur distribue les paramÃ¨tres globaux.
-4. Chaque client entraÃ®ne localement son modÃ¨le.
-5. Les clients transmettent les paramÃ¨tres actualisÃ©s.
-6. Le serveur agrÃ¨ge les paramÃ¨tres avec FedAvg.
-7. Le modÃ¨le global est redistribuÃ© aux clients.
-8. Le processus se rÃ©pÃ¨te pendant les rounds configurÃ©s.
+3. Le serveur distribue les paramètres globaux.
+4. Chaque client entraîne localement son modèle.
+5. Les clients transmettent leurs paramètres actualisés au serveur.
+6. Le serveur agrège les paramètres avec FedAvg.
+7. Le modèle global est redistribué aux clients.
+8. Le processus se répète pendant les rounds configurés.
 
-Les fichiers contenant les donnÃ©es brutes ne sont pas transmis au serveur pendant l'entraÃ®nement.
+Les fichiers contenant les données brutes ne sont pas transmis au serveur pendant l'entraînement.
 
-### Fichiers principaux
+## Fichiers principaux
 
-| Fichier | Fonction |
-|---|---|
-| `server/server.py` | Coordination et agrÃ©gation |
-| `clients/federated_client.py` | EntraÃ®nement local fÃ©dÃ©rÃ© |
-| `clients/train_local.py` | EntraÃ®nement local classique |
-| `model/autoencoder.py` | Architecture du modÃ¨le |
+| Fichier                       | Fonction                     |
+| ----------------------------- | ---------------------------- |
+| `server/server.py`            | Coordination et agrégation   |
+| `clients/federated_client.py` | Entraînement local fédéré    |
+| `clients/train_local.py`      | Entraînement local classique |
+| `model/autoencoder.py`        | Architecture du modèle       |
 
-Le modÃ¨le global est sauvegardÃ© dans :
+Le modèle global est sauvegardé dans :
 
-`models/global_autoencoder.pth`
+```text
+models/global_autoencoder.pth
+```
 
-Des checkpoints intermÃ©diaires sont Ã©galement disponibles dans le dossier `models/`.
+Des checkpoints intermédiaires sont également disponibles dans le dossier `models/`.
 
-## 9. Interface utilisateur Streamlit
+# 9. Interface utilisateur Streamlit
 
-L'application est dÃ©veloppÃ©e dans le dossier `interface/`.
+L'application est développée dans le dossier `interface/`.
 
-Le fichier principal est `interface/app.py`.
+Le fichier principal est :
 
-Elle comporte cinq pages :
+```text
+interface/app.py
+```
 
-| Page | FonctionnalitÃ©s |
-|---|---|
-| Vue gÃ©nÃ©rale | Tableau de bord et statistiques |
-| PrÃ©diction | Saisie des 13 caractÃ©ristiques et dÃ©tection |
-| Apprentissage fÃ©dÃ©rÃ© | Architecture, clients et coÃ»ts de communication |
-| Performances | MÃ©triques, graphiques et matrices de confusion |
-| Ã€ propos | PrÃ©sentation du projet et informations techniques |
+Elle comporte cinq pages principales :
 
-### Fonctionnement de la prÃ©diction
+| Page                 | Fonctionnalités                                   |
+| -------------------- | ------------------------------------------------- |
+| Vue générale         | Tableau de bord et statistiques                   |
+| Prédiction           | Saisie des 13 caractéristiques et détection       |
+| Apprentissage fédéré | Architecture, clients et coûts de communication   |
+| Performances         | Métriques, graphiques et matrices de confusion    |
+| À propos             | Présentation du projet et informations techniques |
 
-L'utilisateur saisit les 13 caractÃ©ristiques mÃ©dicales originales.
+## Fonctionnement de la prédiction
 
-L'application applique le prÃ©traitement, construit les 26 valeurs attendues par le modÃ¨le, calcule l'erreur de reconstruction et la compare au seuil de dÃ©tection.
+L'utilisateur saisit les 13 caractéristiques médicales originales.
 
-Le rÃ©sultat affiche :
+L'application applique le prétraitement, construit les 26 valeurs attendues par le modèle, calcule l'erreur de reconstruction et la compare au seuil de détection.
+
+Le résultat affiche :
 
 - L'erreur de reconstruction.
-- Le seuil utilisÃ©.
-- La dÃ©cision du modÃ¨le.
+- Le seuil utilisé.
+- La décision du modèle.
 - Une visualisation interactive.
-- Les informations techniques du prÃ©traitement.
+- Les informations techniques du prétraitement.
 
-## 10. RÃ©sultats expÃ©rimentaux
+# 10. Résultats expérimentaux
 
-Les rÃ©sultats suivants sont obtenus sur les ensembles de test avec un seuil optimisÃ© Ã  partir des donnÃ©es de validation.
+Les résultats suivants sont obtenus sur les ensembles de test avec un seuil optimisé à partir des données de validation.
 
-### RÃ©sultats par client
+## 10.1. Résultats par client
 
-| Centre | Accuracy | Precision | Recall | F1-score |
-|---|---:|---:|---:|---:|
-| Cleveland | 50.82 % | 48.28 % | 100.00 % | 65.12 % |
-| Hungarian | 77.97 % | 65.38 % | 80.95 % | 72.34 % |
-| Switzerland | 92.00 % | 92.00 % | 100.00 % | 95.83 % |
-| VA | 75.00 % | 77.78 % | 93.33 % | 84.85 % |
-| **Global** | **70.27 %** | **66.21 %** | **94.12 %** | **77.73 %** |
+| Centre      |    Accuracy |   Precision |      Recall |    F1-score |
+| ----------- | ----------: | ----------: | ----------: | ----------: |
+| Cleveland   |     50.82 % |     48.28 % |    100.00 % |     65.12 % |
+| Hungarian   |     77.97 % |     65.38 % |     80.95 % |     72.34 % |
+| Switzerland |     92.00 % |     92.00 % |    100.00 % |     95.83 % |
+| VA          |     75.00 % |     77.78 % |     93.33 % |     84.85 % |
+| **Global**  | **70.27 %** | **66.21 %** | **94.12 %** | **77.73 %** |
 
-### MÃ©triques globales complÃ©mentaires
+## 10.2. Métriques globales complémentaires
 
-| MÃ©trique | RÃ©sultat |
-|---|---:|
-| Accuracy | 70.27 % |
-| Precision | 66.21 % |
-| Recall | 94.12 % |
-| F1-score | 77.73 % |
-| F2-score | 86.80 % |
-| ROC-AUC | 75.89 % |
-| PR-AUC | 75.93 % |
+| Métrique  | Résultat |
+| --------- | -------: |
+| Accuracy  |  70.27 % |
+| Precision |  66.21 % |
+| Recall    |  94.12 % |
+| F1-score  |  77.73 % |
+| F2-score  |  86.80 % |
+| ROC-AUC   |  75.89 % |
+| PR-AUC    |  75.93 % |
 
-### Matrice de confusion globale
+## 10.3. Matrice de confusion globale
 
-| Classe rÃ©elle / prÃ©dite | Normale | Anormale |
-|---|---:|---:|
-| Normale | 34 | 49 |
-| Anormale | 6 | 96 |
+| Classe réelle / prédite | Normale | Anormale |
+| ----------------------- | ------: | -------: |
+| Normale                 |      34 |       49 |
+| Anormale                |       6 |       96 |
 
-Le modÃ¨le prÃ©sente un rappel Ã©levÃ©, mais gÃ©nÃ¨re Ã©galement un nombre important de faux positifs.
+Le modèle présente un rappel élevé, mais génère également un nombre important de faux positifs.
 
-La spÃ©cificitÃ© globale est de 40.96 %.
+La spécificité globale est de 40.96 %.
 
-Ces rÃ©sultats montrent que le modÃ¨le dÃ©tecte une grande partie des observations anormales, mais qu'il prÃ©sente encore des difficultÃ©s pour identifier correctement certaines observations normales.
+Ces résultats montrent que le modèle détecte une grande partie des observations anormales, mais qu'il présente encore des difficultés pour identifier correctement certaines observations normales.
 
-### RÃ©sultats enregistrÃ©s
+## 10.4. Résultats enregistrés
+
+Les résultats sont disponibles dans :
 
 ```text
 results/
-â”œâ”€â”€ global_evaluation.csv
-â”œâ”€â”€ global_summary.csv
-â”œâ”€â”€ optimized_evaluation.csv
-â””â”€â”€ docker_experiments/
-    â”œâ”€â”€ experiments_summary.csv
-    â”œâ”€â”€ failure_recovery.csv
-    â””â”€â”€ model_evaluation.csv
+├── global_evaluation.csv
+├── global_summary.csv
+├── optimized_evaluation.csv
+└── docker_experiments/
+    ├── experiments_summary.csv
+    ├── failure_recovery.csv
+    └── model_evaluation.csv
 ```
 
-## 11. CoÃ»ts de communication
+Les fichiers expérimentaux Docker documentent les expériences réalisées. Ils ne doivent pas être confondus avec les résultats de l'évaluation globale du modèle.
 
-Le modÃ¨le contient 1 154 paramÃ¨tres, reprÃ©sentant environ 4.51 Kio en Float32.
+# 11. Coûts de communication
+
+Le modèle contient 1 154 paramètres, représentant environ 4.51 Kio en Float32.
 
 Pour quatre clients et vingt rounds :
 
-| Indicateur | Valeur |
-|---|---:|
-| ParamÃ¨tres du modÃ¨le | 1 154 |
-| Taille des paramÃ¨tres | 4.51 Kio |
-| Volume thÃ©orique par round | 36.06 Kio |
-| Volume total thÃ©orique | 721.25 Kio |
-| Nombre d'Ã©changes de modÃ¨les | 160 |
+| Indicateur                   |     Valeur |
+| ---------------------------- | ---------: |
+| Paramètres du modèle         |      1 154 |
+| Taille des paramètres        |   4.51 Kio |
+| Volume théorique par round   |  36.06 Kio |
+| Volume total théorique       | 721.25 Kio |
+| Nombre d'échanges de modèles |        160 |
 
-Ces valeurs sont des estimations thÃ©oriques et ne comprennent pas les surcoÃ»ts rÃ©seau, la sÃ©rialisation et les messages de contrÃ´le.
+Ces valeurs sont des estimations théoriques. Elles ne comprennent pas les surcoûts réseau, la sérialisation et les messages de contrôle.
 
-## 12. DÃ©ploiement Docker
+# 12. Déploiement avec Docker
 
-Le projet utilise Docker et Docker Compose pour exÃ©cuter les composants dans des conteneurs indÃ©pendants.
+Le projet utilise Docker et Docker Compose pour exécuter les composants dans des conteneurs indépendants.
 
-### Fichiers Docker
+## 12.1. Fichiers Docker
 
-| Fichier | Fonction |
-|---|---|
-| `Dockerfile` | Construction de l'image de l'application |
-| `docker-compose.yml` | Orchestration des services |
-| `.dockerignore` | Exclusion des fichiers inutiles du contexte de construction |
-| `requirements-lock-docker.txt` | DÃ©pendances Docker verrouillÃ©es |
+| Fichier                        | Fonction                                                    |
+| ------------------------------ | ----------------------------------------------------------- |
+| `Dockerfile`                   | Construction de l'image de l'application                    |
+| `docker-compose.yml`           | Orchestration des services                                  |
+| `.dockerignore`                | Exclusion des fichiers inutiles du contexte de construction |
+| `requirements-lock-docker.txt` | Dépendances Docker verrouillées                             |
 
-### Image Docker
+## 12.2. Image Docker
 
 L'image utilise :
 
-`python:3.12-slim`
+```dockerfile
+FROM python:3.12-slim
+```
 
 Le Dockerfile :
 
-1. Configure l'environnement Python.
-2. Installe `libgomp1`.
-3. Installe PyTorch CPU depuis son index officiel.
-4. Installe les autres dÃ©pendances verrouillÃ©es depuis PyPI.
-5. VÃ©rifie les dÃ©pendances avec `pip check`.
-6. Copie les fichiers du projet.
-7. Configure le dÃ©marrage de Streamlit.
+- Configure l'environnement Python.
+- Installe la bibliothèque système `libgomp1`.
+- Installe PyTorch CPU depuis son index officiel.
+- Installe les autres dépendances verrouillées depuis PyPI.
+- Vérifie les dépendances avec `pip check`.
+- Copie les fichiers du projet.
+- Configure le démarrage de Streamlit.
 
-### Services Docker Compose
+## 12.3. Services Docker Compose
 
-| Service | RÃ´le |
-|---|---|
-| `interface` | Application Streamlit |
-| `server` | Serveur Flower |
-| `client-cleveland` | Client Cleveland |
-| `client-hungarian` | Client Hungarian |
-| `client-switzerland` | Client Switzerland |
-| `client-va` | Client VA |
+| Service              | Rôle                  |
+| -------------------- | --------------------- |
+| `interface`          | Application Streamlit |
+| `server`             | Serveur Flower        |
+| `client-cleveland`   | Client Cleveland      |
+| `client-hungarian`   | Client Hungarian      |
+| `client-switzerland` | Client Switzerland    |
+| `client-va`          | Client VA             |
 
-### Communication
+## 12.4. Communication entre les services
 
-Les services communiquent sur le rÃ©seau Docker :
+Les services communiquent sur le réseau Docker :
 
-`cardiofed-network`
+```text
+cardiofed-network
+```
 
-Le serveur Flower Ã©coute sur le port 8080.
+Le serveur Flower écoute sur le port `8080`.
 
 Les clients utilisent l'adresse :
 
-`server:8080`
+```text
+server:8080
+```
 
-Les clients attendent que le serveur soit opÃ©rationnel avant de commencer leur exÃ©cution, grÃ¢ce au mÃ©canisme `healthcheck` et Ã  `depends_on`.
+Les clients attendent que le serveur soit opérationnel avant de commencer leur exécution, grâce au mécanisme `healthcheck` et à `depends_on`.
 
-### Profils Docker
+L'interface Streamlit est accessible sur le port `8501`.
 
-Deux modes sont prÃ©vus :
+## 12.5. Profils Docker
 
-**Mode interface :** exÃ©cution de Streamlit seul.
+Deux modes d'exécution sont prévus :
 
-**Mode training :** exÃ©cution du serveur Flower et des quatre clients, avec l'interface.
+**Mode interface**
 
-Les variables d'environnement utilisÃ©es comprennent :
+Exécution de Streamlit seul, sans démarrer le serveur Flower ni les clients.
 
-| Variable | Fonction | Valeur par dÃ©faut |
-|---|---|---|
-| `FLOWER_SERVER_ADDRESS` | Adresse du serveur Flower | DÃ©finie par service |
-| `NUM_ROUNDS` | Nombre de rounds | 20 |
-| `TRAINING_DELAY` | DÃ©lai configurable pour les tests de panne | 0 |
+**Mode training**
 
-## 13. Structure du projet
+Exécution du serveur Flower et des quatre clients fédérés, avec l'interface Streamlit.
+
+## 12.6. Variables d'environnement
+
+| Variable                | Fonction                                   | Valeur par défaut   |
+| ----------------------- | ------------------------------------------ | ------------------- |
+| `FLOWER_SERVER_ADDRESS` | Adresse du serveur Flower                  | Définie par service |
+| `NUM_ROUNDS`            | Nombre de rounds                           | 20                  |
+| `TRAINING_DELAY`        | Délai configurable pour les tests de panne | 0                   |
+
+# 13. Structure du projet
 
 ```text
 Federated-Heart-Disease-Detection/
-â”‚
-â”œâ”€â”€ clients/
-â”‚   â”œâ”€â”€ cleveland/
-â”‚   â”‚   â”œâ”€â”€ heart_disease.csv
-â”‚   â”‚   â””â”€â”€ prepared/
-â”‚   â”œâ”€â”€ hungarian/
-â”‚   â”‚   â”œâ”€â”€ heart_disease.csv
-â”‚   â”‚   â””â”€â”€ prepared/
-â”‚   â”œâ”€â”€ switzerland/
-â”‚   â”‚   â”œâ”€â”€ heart_disease.csv
-â”‚   â”‚   â””â”€â”€ prepared/
-â”‚   â”œâ”€â”€ va/
-â”‚   â”‚   â”œâ”€â”€ heart_disease.csv
-â”‚   â”‚   â””â”€â”€ prepared/
-â”‚   â”œâ”€â”€ federated_client.py
-â”‚   â””â”€â”€ train_local.py
-â”‚
-â”œâ”€â”€ dataset/
-â”‚
-â”œâ”€â”€ evaluation/
-â”‚   â”œâ”€â”€ evaluate_global.py
-â”‚   â”œâ”€â”€ evaluate_optimized_threshold.py
-â”‚   â”œâ”€â”€ test_global_model.py
-â”‚   â”œâ”€â”€ test_model.py
-â”‚   â””â”€â”€ predict_patient.py
-â”‚
-â”œâ”€â”€ interface/
-â”‚   â”œâ”€â”€ assets/
-â”‚   â”‚   â””â”€â”€ style.css
-â”‚   â”œâ”€â”€ app.py
-â”‚   â”œâ”€â”€ dashboard.py
-â”‚   â”œâ”€â”€ prediction.py
-â”‚   â”œâ”€â”€ federated.py
-â”‚   â”œâ”€â”€ performance.py
-â”‚   â”œâ”€â”€ about.py
-â”‚   â””â”€â”€ utils.py
-â”‚
-â”œâ”€â”€ model/
-â”‚   â””â”€â”€ autoencoder.py
-â”‚
-â”œâ”€â”€ models/
-â”‚   â”œâ”€â”€ global_autoencoder.pth
-â”‚   â””â”€â”€ global_round_*.pth
-â”‚
-â”œâ”€â”€ preprocessing/
-â”‚   â”œâ”€â”€ prepare_data.py
-â”‚   â”œâ”€â”€ prepare_clients.py
-â”‚   â””â”€â”€ verify_prepared.py
-â”‚
-â”œâ”€â”€ results/
-â”‚   â”œâ”€â”€ global_evaluation.csv
-â”‚   â”œâ”€â”€ global_summary.csv
-â”‚   â”œâ”€â”€ optimized_evaluation.csv
-â”‚   â””â”€â”€ docker_experiments/
-â”‚
-â”œâ”€â”€ server/
-â”‚   â””â”€â”€ server.py
-â”‚
-â”œâ”€â”€ tests/
-â”‚   â””â”€â”€ test_prediction.py
-â”‚
-â”œâ”€â”€ .streamlit/
-â”‚   â””â”€â”€ config.toml
-â”‚
-â”œâ”€â”€ .dockerignore
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ Dockerfile
-â”œâ”€â”€ docker-compose.yml
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ requirements-lock-docker.txt
-â””â”€â”€ README.md
+│
+├── clients/
+│   ├── cleveland/
+│   │   ├── heart_disease.csv
+│   │   └── prepared/
+│   ├── hungarian/
+│   │   ├── heart_disease.csv
+│   │   └── prepared/
+│   ├── switzerland/
+│   │   ├── heart_disease.csv
+│   │   └── prepared/
+│   ├── va/
+│   │   ├── heart_disease.csv
+│   │   └── prepared/
+│   ├── federated_client.py
+│   └── train_local.py
+│
+├── dataset/
+│   └── Fichiers sources UCI Heart Disease
+│
+├── evaluation/
+│   ├── evaluate_global.py
+│   ├── evaluate_optimized_threshold.py
+│   ├── test_global_model.py
+│   ├── test_model.py
+│   └── predict_patient.py
+│
+├── interface/
+│   ├── assets/
+│   │   └── style.css
+│   ├── app.py
+│   ├── dashboard.py
+│   ├── prediction.py
+│   ├── federated.py
+│   ├── performance.py
+│   ├── about.py
+│   └── utils.py
+│
+├── model/
+│   └── autoencoder.py
+│
+├── models/
+│   ├── global_autoencoder.pth
+│   └── global_round_*.pth
+│
+├── preprocessing/
+│   ├── prepare_data.py
+│   ├── prepare_clients.py
+│   └── verify_prepared.py
+│
+├── results/
+│   ├── global_evaluation.csv
+│   ├── global_summary.csv
+│   ├── optimized_evaluation.csv
+│   └── docker_experiments/
+│
+├── server/
+│   └── server.py
+│
+├── tests/
+│   └── test_prediction.py
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── .dockerignore
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── requirements-lock-docker.txt
+└── README.md
 ```
 
-## 14. Installation locale
+Les dossiers `prepared/` contiennent les fichiers nécessaires à l'entraînement et à l'évaluation des différents clients.
 
-### PrÃ©requis
+# 14. Installation locale
+
+## 14.1. Prérequis
 
 - Python 3.12.
 - Git.
 - PowerShell sous Windows ou un terminal Linux/macOS.
 
-### Cloner le dÃ©pÃ´t
+## 14.2. Cloner le dépôt
 
 ```powershell
 git clone https://github.com/KaoutarSabry/Federated-Heart-Disease-Detection.git
 cd Federated-Heart-Disease-Detection
 ```
 
-### CrÃ©er un environnement virtuel
+## 14.3. Créer un environnement virtuel
 
 ```powershell
 python -m venv venv
 ```
 
-### Activer l'environnement
+## 14.4. Activer l'environnement
+
+Sous Windows :
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -550,22 +624,22 @@ Sous Linux/macOS :
 source venv/bin/activate
 ```
 
-### Installer les dÃ©pendances
+## 14.5. Installer les dépendances
 
 ```powershell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### VÃ©rifier l'installation
+## 14.6. Vérifier l'installation
 
 ```powershell
-python -c "import torch, flwr, streamlit, pandas, sklearn; print('Installation rÃ©ussie')"
+python -c "import torch, flwr, streamlit, pandas, sklearn; print('Installation reussie')"
 ```
 
-## 15. Lancement de Streamlit
+# 15. Lancement de l'interface Streamlit
 
-Si le modÃ¨le global, les prÃ©processeurs et les rÃ©sultats sont dÃ©jÃ  disponibles, il n'est pas nÃ©cessaire de refaire l'entraÃ®nement.
+Si le modèle global, les préprocesseurs et les résultats sont déjà disponibles dans le dépôt, il n'est pas nécessaire de refaire l'entraînement.
 
 Depuis la racine du projet :
 
@@ -577,13 +651,17 @@ Ouvrir ensuite :
 
 http://localhost:8501
 
-Pour arrÃªter l'application, utiliser `Ctrl + C`.
+Pour arrêter l'application, utiliser :
 
-## 16. Reproduction de l'apprentissage fÃ©dÃ©rÃ©
+```text
+Ctrl + C
+```
 
-Cette Ã©tape permet de reproduire l'entraÃ®nement depuis les sources.
+# 16. Reproduction de l'apprentissage fédéré
 
-### Ã‰tape 1 â€” PrÃ©parer les donnÃ©es
+Cette étape permet de reproduire l'entraînement depuis les sources.
+
+## Étape 1 — Préparer les données
 
 ```powershell
 python -m preprocessing.prepare_data
@@ -591,7 +669,7 @@ python -m preprocessing.prepare_clients
 python -m preprocessing.verify_prepared
 ```
 
-### Ã‰tape 2 â€” DÃ©marrer le serveur
+## Étape 2 — Démarrer le serveur
 
 Dans un premier terminal :
 
@@ -599,11 +677,15 @@ Dans un premier terminal :
 python -m server.server
 ```
 
-Le serveur Ã©coute sur `127.0.0.1:8080`.
+Le serveur écoute sur :
 
-### Ã‰tape 3 â€” DÃ©marrer les clients
+```text
+127.0.0.1:8080
+```
 
-Ouvrir quatre terminaux supplÃ©mentaires et activer l'environnement virtuel dans chacun.
+## Étape 3 — Démarrer les clients
+
+Ouvrir quatre terminaux supplémentaires et activer l'environnement virtuel dans chacun.
 
 Terminal 2 :
 
@@ -629,96 +711,106 @@ Terminal 5 :
 python -m clients.federated_client va
 ```
 
-Ã€ la fin de l'entraÃ®nement, le modÃ¨le global est sauvegardÃ© dans `models/global_autoencoder.pth`.
+À la fin de l'entraînement, le modèle global est sauvegardé dans :
 
-## 17. Ã‰valuation et tests
+```text
+models/global_autoencoder.pth
+```
 
-### Optimiser le seuil et Ã©valuer les performances
+# 17. Évaluation et tests
+
+## Optimiser le seuil et évaluer les performances
 
 ```powershell
 python -m evaluation.evaluate_optimized_threshold
 ```
 
-### Effectuer une Ã©valuation globale
+## Effectuer une évaluation globale
 
 ```powershell
 python -m evaluation.evaluate_global
 ```
 
-### Tests complÃ©mentaires
+## Tests complémentaires
 
 ```powershell
 python -m evaluation.test_global_model
 python -m evaluation.test_model
 ```
 
-### PrÃ©diction en ligne de commande
+## Prédiction en ligne de commande
 
 ```powershell
 python -m evaluation.predict_patient
 ```
 
-Cette commande nÃ©cessite 26 valeurs dÃ©jÃ  prÃ©traitÃ©es.
+Cette commande nécessite 26 valeurs déjà prétraitées.
 
-### Tests automatisÃ©s
+L'interface Streamlit permet, quant à elle, de saisir directement les 13 caractéristiques originales.
 
-Si pytest est installÃ© :
+## Tests automatisés
+
+Si pytest est installé :
 
 ```powershell
 python -m pytest tests/ -v
 ```
 
-AprÃ¨s un nouvel entraÃ®nement, il est nÃ©cessaire de rÃ©Ã©valuer le seuil de dÃ©tection correspondant au nouveau modÃ¨le.
+Après un nouvel entraînement, il est nécessaire de réévaluer le seuil de détection correspondant au nouveau modèle.
 
-## 18. ExÃ©cution avec Docker Compose
+# 18. Exécution avec Docker Compose
 
-### PrÃ©requis
+## 18.1. Prérequis
 
-- Docker Desktop installÃ© et dÃ©marrÃ©.
+- Docker Desktop installé et démarré.
 - Docker Compose v2.
 
-### Ã‰tape 1 â€” Cloner le dÃ©pÃ´t
+## 18.2. Étape 1 — Cloner le dépôt
 
 ```powershell
 git clone https://github.com/KaoutarSabry/Federated-Heart-Disease-Detection.git
 cd Federated-Heart-Disease-Detection
 ```
 
-### Ã‰tape 2 â€” Construire l'image
+## 18.3. Étape 2 — Construire l'image
 
 ```powershell
 docker compose build
 ```
 
-### Ã‰tape 3 â€” Lancer uniquement l'interface
+## 18.4. Étape 3 — Lancer uniquement l'interface
 
 ```powershell
 docker compose up --build -d interface
 ```
 
-AccÃ©der Ã  :
+Accéder à :
 
 http://localhost:8501
 
-### Ã‰tape 4 â€” Lancer l'ensemble fÃ©dÃ©rÃ©
+## 18.5. Étape 4 — Lancer l'ensemble fédéré
 
 ```powershell
 docker compose --profile training up --build
 ```
 
-Cette commande dÃ©marre :
+Cette commande démarre :
 
 - Le serveur Flower.
-- Les quatre clients fÃ©dÃ©rÃ©s.
+- Les quatre clients fédérés.
 - L'interface Streamlit.
 
-### Ã‰tape 5 â€” VÃ©rifier les conteneurs
+Les clients attendent que le serveur soit opérationnel avant de commencer leur exécution.
+
+## 18.6. Étape 5 — Vérifier les conteneurs
 
 ```powershell
 docker compose ps
 ```
 
-### Ã‰tape 6 â€” Consulter les journaux
+## 18.7. Étape 6 — Consulter les journaux
+
+Pour tous les services :
 
 ```powershell
 docker compose logs -f
@@ -728,98 +820,96 @@ Pour un service particulier :
 
 ```powershell
 docker compose logs -f server
-```
-
-```powershell
 docker compose logs -f client-cleveland
+docker compose logs -f client-hungarian
+docker compose logs -f client-switzerland
+docker compose logs -f client-va
 ```
 
-### Ã‰tape 7 â€” ArrÃªter les services
+## 18.8. Étape 7 — Arrêter les services
 
 ```powershell
 docker compose down
 ```
 
-## 19. Persistance des modÃ¨les et rÃ©sultats
+# 19. Persistance des modèles et des résultats
 
-Le fichier `docker-compose.yml` configure le volume suivant pour le serveur :
+Le fichier `docker-compose.yml` configure un volume pour le serveur :
 
 ```yaml
 volumes:
   - ./docker-output/models:/app/models
 ```
 
-Les modÃ¨les enregistrÃ©s par le serveur dans `/app/models` sont ainsi conservÃ©s sur la machine hÃ´te dans :
+Les modèles enregistrés par le serveur dans `/app/models` sont ainsi conservés sur la machine hôte dans :
 
 ```text
 docker-output/models/
 ```
 
-Ce volume permet de conserver les fichiers aprÃ¨s l'arrÃªt ou la suppression du conteneur.
+Ce volume permet de conserver les fichiers après l'arrêt ou la suppression du conteneur.
 
-**Important :** ce volume est montÃ© uniquement dans le service serveur. Il n'est pas partagÃ© automatiquement avec le service Streamlit. Un modÃ¨le nouvellement entraÃ®nÃ© dans Docker ne remplace donc pas automatiquement celui chargÃ© par l'interface.
+**Important :** ce volume est monté uniquement dans le service serveur. Il n'est pas partagé automatiquement avec le service Streamlit. Un modèle nouvellement entraîné dans Docker ne remplace donc pas automatiquement celui chargé par l'interface.
 
-De mÃªme, les rÃ©sultats produits par une commande d'Ã©valuation exÃ©cutÃ©e dans un conteneur temporaire ne sont pas automatiquement enregistrÃ©s dans le dossier `results/` de l'hÃ´te.
+De même, les résultats produits par une commande d'évaluation exécutée dans un conteneur temporaire ne sont pas automatiquement enregistrés dans le dossier `results/` de l'hôte.
 
-Pour rÃ©cupÃ©rer les rÃ©sultats depuis un conteneur serveur dÃ©jÃ  dÃ©marrÃ©, utiliser par exemple :
+Pour récupérer les résultats depuis un conteneur serveur déjà démarré, utiliser par exemple :
 
 ```powershell
 docker cp cardiofed-server:/app/results/global_evaluation.csv .\results\global_evaluation.csv
-```
 
-```powershell
 docker cp cardiofed-server:/app/results/global_summary.csv .\results\global_summary.csv
 ```
 
-## 20. Limites et perspectives
+# 20. Limites et perspectives
 
-### Limites mÃ©thodologiques
+## 20.1. Limites méthodologiques
 
-- L'imputation initiale est effectuÃ©e avant la sÃ©paration des donnÃ©es, ce qui prÃ©sente un risque de fuite d'information.
-- La normalisation commune est calculÃ©e Ã  partir des donnÃ©es d'entraÃ®nement des quatre clients rÃ©unies.
-- Le systÃ¨me ne garantit pas une confidentialitÃ© complÃ¨te de bout en bout.
-- Les distributions des classes diffÃ¨rent entre les clients.
-- Le modÃ¨le prÃ©sente un nombre important de faux positifs.
-- Les rÃ©sultats dÃ©pendent des jeux de donnÃ©es et des configurations expÃ©rimentales.
+- L'imputation initiale est effectuée avant la séparation des données, ce qui présente un risque de fuite d'information.
+- La normalisation commune est calculée à partir des données d'entraînement des quatre clients réunies.
+- Le système ne garantit pas une confidentialité complète de bout en bout.
+- Les distributions des classes diffèrent entre les clients.
+- Le modèle présente un nombre important de faux positifs.
+- Les résultats dépendent des jeux de données et des configurations expérimentales.
 
-### Limites techniques
+## 20.2. Limites techniques
 
-- Les coÃ»ts de communication prÃ©sentÃ©s sont thÃ©oriques.
-- Le modÃ¨le global sauvegardÃ© par Docker n'est pas automatiquement synchronisÃ© avec l'interface.
-- Les expÃ©riences de tolÃ©rance aux pannes ne garantissent pas une disponibilitÃ© en production.
-- Le systÃ¨me utilise une image Docker basÃ©e sur Python CPU.
+- Les coûts de communication présentés sont théoriques.
+- Le modèle global sauvegardé par Docker n'est pas automatiquement synchronisé avec l'interface.
+- Les expériences de tolérance aux pannes ne garantissent pas une disponibilité en production.
+- Le système utilise une image Docker basée sur Python CPU.
 
-### Perspectives
+## 20.3. Perspectives d'amélioration
 
-- AmÃ©liorer le prÃ©traitement.
-- RÃ©duire les risques de fuite d'information.
-- Ã‰tudier une normalisation locale ou fÃ©dÃ©rÃ©e.
-- Optimiser les performances de dÃ©tection.
-- RÃ©duire les faux positifs.
-- Comparer diffÃ©rentes stratÃ©gies d'agrÃ©gation.
-- Ã‰tudier la tolÃ©rance aux pannes.
-- Mesurer expÃ©rimentalement les coÃ»ts de communication.
-- Renforcer la confidentialitÃ©.
-- AmÃ©liorer la synchronisation du modÃ¨le global et de l'interface.
+- Améliorer le prétraitement.
+- Réduire les risques de fuite d'information.
+- Étudier une normalisation locale ou fédérée.
+- Optimiser les performances de détection.
+- Réduire les faux positifs.
+- Comparer différentes stratégies d'agrégation.
+- Étudier la tolérance aux pannes.
+- Mesurer expérimentalement les coûts de communication.
+- Renforcer la confidentialité.
+- Améliorer la synchronisation du modèle global et de l'interface.
 
-## 21. Ã‰quipe et contributions
+# 21. Équipe et contributions
 
-Projet rÃ©alisÃ© dans le cadre du Master d'Excellence ADIA.
+Projet réalisé dans le cadre du Master d'Excellence ADIA.
 
-| Membre | Contributions |
-|---|---|
-| Douaa En-nahli | PrÃ©paration et prÃ©traitement des donnÃ©es, dÃ©veloppement de l'autoencodeur PyTorch, apprentissage fÃ©dÃ©rÃ© avec Flower et FedAvg, Ã©valuation du modÃ¨le et optimisation du seuil. |
-| Kaoutar Sabry | DÃ©veloppement de l'interface Streamlit, intÃ©gration du modÃ¨le global, visualisations interactives, mise en place et intÃ©gration du dÃ©ploiement Docker et Docker Compose. |
+| Membre             | Contributions                                                                                                                                                                 |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Douaa En-nahli** | Préparation et prétraitement des données, développement de l'autoencodeur PyTorch, apprentissage fédéré avec Flower et FedAvg, évaluation du modèle et optimisation du seuil. |
+| **Kaoutar Sabry**  | Développement de l'interface Streamlit, intégration du modèle global, visualisations interactives, mise en place et intégration du déploiement Docker et Docker Compose.      |
 
-## 22. Avertissement
+# 22. Avertissement
 
-CardioFed AI est un prototype universitaire expÃ©rimental destinÃ© Ã  l'Ã©tude de l'apprentissage automatique, de l'apprentissage fÃ©dÃ©rÃ© et des systÃ¨mes distribuÃ©s.
+CardioFed AI est un prototype universitaire expérimental destiné à l'étude de l'apprentissage automatique, de l'apprentissage fédéré et des systèmes distribués.
 
-Il ne constitue pas un dispositif mÃ©dical et ne doit pas Ãªtre utilisÃ© pour Ã©tablir un diagnostic ou prendre une dÃ©cision thÃ©rapeutique.
+Il ne constitue pas un dispositif médical et ne doit pas être utilisé pour établir un diagnostic ou prendre une décision thérapeutique.
 
 ---
 
-**CardioFed AI â€” Master d'Excellence ADIA**
-**Module : SystÃ¨mes distribuÃ©s â€” 2026**
+**CardioFed AI — Master d'Excellence ADIA**  
+**Module : Systèmes distribués — Année universitaire 2026**
 
-DÃ©pÃ´t GitHub : https://github.com/KaoutarSabry/Federated-Heart-Disease-Detection
+Dépôt GitHub : https://github.com/KaoutarSabry/Federated-Heart-Disease-Detection
