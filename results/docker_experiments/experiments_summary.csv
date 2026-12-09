@@ -1,0 +1,7 @@
+Experiment,Rounds,Clients,Duration_seconds,Successful_aggregations,Failed_aggregations
+Initial_test,2,4,34.06,2,0
+Full_training,20,4,23.21,20,0
+Resource_monitoring,20,4,35.65,20,0
+Initial_unavailability,2,4,75.31,2,0
+Stability_test,100,4,42.57,100,0
+Runtime_failure_recovery,5,4,376.12,4,1

@@ -1,4 +1,4 @@
-
+import os
 import sys
 import numpy as np
 import torch
@@ -25,10 +25,15 @@ from model.autoencoder import Autoencoder
 INPUT_DIM = 26
 LATENT_DIM = 8
 
-NUM_ROUNDS = 20
+NUM_ROUNDS = int(
+    os.getenv("NUM_ROUNDS", "20")
+)
 NUM_CLIENTS = 4
 
-SERVER_ADDRESS = "127.0.0.1:8080"
+SERVER_ADDRESS = os.getenv(
+    "FLOWER_SERVER_ADDRESS",
+    "127.0.0.1:8080"
+)
 
 MODEL_DIR = BASE_DIR / "models"
 
@@ -93,7 +98,7 @@ class SaveModelStrategy(fl.server.strategy.FedAvg):
                 "les quatre clients n'ont pas tous réussi."
             )
 
-            return None
+            return None, {}
 
         # ---------------------------------------------
         # AGREGATION FEDAVG
@@ -109,7 +114,7 @@ class SaveModelStrategy(fl.server.strategy.FedAvg):
 
             print("Aucune aggregation disponible.")
 
-            return None
+            return None, {}
 
         parameters, metrics = aggregated_result
 
@@ -117,7 +122,7 @@ class SaveModelStrategy(fl.server.strategy.FedAvg):
 
             print("Paramètres globaux absents.")
 
-            return None
+            return None, {}
 
         # ---------------------------------------------
         # CONVERSION DES PARAMETRES

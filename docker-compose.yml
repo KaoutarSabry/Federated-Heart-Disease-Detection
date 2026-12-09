@@ -1,0 +1,162 @@
+name: cardiofed
+
+# Configuration commune
+x-common: &common
+  image: cardiofed-ai:local
+  build:
+    context: .
+    dockerfile: Dockerfile
+  working_dir: /app
+  networks:
+    - cardiofed-network
+
+# Configuration commune des clients
+x-client: &client
+  <<: *common
+  profiles:
+    - training
+  environment:
+    FLOWER_SERVER_ADDRESS: server:8080
+    TRAINING_DELAY: "${TRAINING_DELAY:-0}"
+  depends_on:
+    server:
+      condition: service_healthy
+  restart: "no"
+
+services:
+
+  # ===================================
+  # INTERFACE STREAMLIT
+  # ===================================
+
+  interface:
+    <<: *common
+    container_name: cardiofed-interface
+
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - interface/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # ===================================
+  # SERVEUR FLOWER
+  # ===================================
+
+  server:
+    <<: *common
+    container_name: cardiofed-server
+
+    profiles:
+      - training
+
+    command:
+      - python
+      - -m
+      - server.server
+
+    environment:
+      FLOWER_SERVER_ADDRESS: "0.0.0.0:8080"
+      NUM_ROUNDS: "${NUM_ROUNDS:-20}"
+
+    expose:
+      - "8080"
+
+    volumes:
+      - ./docker-output/models:/app/models
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import socket; s=socket.create_connection(('127.0.0.1',8080), timeout=3); s.close()"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+    restart: "no"
+
+  # ===================================
+  # CLIENT CLEVELAND
+  # ===================================
+
+  client-cleveland:
+    <<: *client
+    container_name: cardiofed-cleveland
+
+    command:
+      - python
+      - -m
+      - clients.federated_client
+      - cleveland
+
+  # ===================================
+  # CLIENT HUNGARIAN
+  # ===================================
+
+  client-hungarian:
+    <<: *client
+    container_name: cardiofed-hungarian
+
+    command:
+      - python
+      - -m
+      - clients.federated_client
+      - hungarian
+
+  # ===================================
+  # CLIENT SWITZERLAND
+  # ===================================
+
+  client-switzerland:
+    <<: *client
+    container_name: cardiofed-switzerland
+
+    command:
+      - python
+      - -m
+      - clients.federated_client
+      - switzerland
+
+  # ===================================
+  # CLIENT VA
+  # ===================================
+
+  client-va:
+    <<: *client
+    container_name: cardiofed-va
+
+    command:
+      - python
+      - -m
+      - clients.federated_client
+      - va
+
+# =====================================
+# RESEAU DOCKER
+# =====================================
+
+networks:
+  cardiofed-network:
+    driver: bridge
