@@ -1,0 +1,13 @@
+﻿Metric,Value
+Configured_rounds,5
+Successful_aggregations,4
+Failed_aggregations,1
+Failed_client,VA
+Failure_round,2
+Checkpoint_before_recovery,1
+Recovery_round,3
+Final_checkpoint,5
+Server_recreated,False
+Server_restarted,False
+Recovery_success,True
+Total_duration_seconds,376.12

@@ -1,4 +1,4 @@
-
+import os
 import sys
 import numpy as np
 import pandas as pd
@@ -37,11 +37,21 @@ INPUT_DIM = 26
 LATENT_DIM = 8
 DEVICE = torch.device("cpu")
 
-MODEL_PATH = BASE_DIR / "models" / "global_autoencoder.pth"
+MODEL_PATH = Path(
+    os.getenv(
+        "MODEL_PATH",
+        str(BASE_DIR / "models" / "global_autoencoder.pth")
+    )
+)
 
-RESULTS_DIR = BASE_DIR / "results"
-RESULTS_DIR.mkdir(exist_ok=True)
+RESULTS_DIR = Path(
+    os.getenv(
+        "RESULTS_DIR",
+        str(BASE_DIR / "results")
+    )
+)
 
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 # ==========================================
 # CHARGEMENT DU MODELE

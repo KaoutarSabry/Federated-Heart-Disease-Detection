@@ -1,4 +1,5 @@
-
+import os
+import time
 import sys
 import numpy as np
 import torch
@@ -40,11 +41,16 @@ CLIENTS = [
     "switzerland",
     "va"
 ]
-
+TRAINING_DELAY = float(
+    os.getenv("TRAINING_DELAY", "0")
+)
 torch.manual_seed(42)
 np.random.seed(42)
 
-
+SERVER_ADDRESS = os.getenv(
+    "FLOWER_SERVER_ADDRESS",
+    "127.0.0.1:8080"
+)
 # =====================================================
 # CLIENT FEDERE
 # =====================================================
@@ -243,6 +249,16 @@ class HeartDiseaseClient(fl.client.NumPyClient):
             0
         )
 
+        print(
+            f"[{self.client_name.upper()}] "
+            f"DEBUT ROUND {round_number}",
+            flush=True
+        )
+
+        # Delai configurable pour les tests de panne
+        if TRAINING_DELAY > 0:
+            time.sleep(TRAINING_DELAY)
+
         # DataLoader local
         loader = DataLoader(
             self.train_dataset,
@@ -391,7 +407,7 @@ def main():
     print("\nConnexion au serveur Flower...")
 
     fl.client.start_client(
-        server_address="127.0.0.1:8080",
+        server_address=SERVER_ADDRESS,
         client=client.to_client()
     )
 

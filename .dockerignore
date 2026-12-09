@@ -1,0 +1,47 @@
+
+# Git
+.git
+.gitignore
+
+# Python environments
+venv/
+.venv/
+env/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary scripts
+test_prediction.py
+get_normal_examples.py
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Temporary files
+*.log
+*.tmp
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Documentation artifacts
+*.pdf
+*.pptx
+*.docx
+
+# Docker experimental outputs
+docker-output/
+
+# Experimental results (kept in GitHub, excluded from Docker image)
+results/docker_experiments/

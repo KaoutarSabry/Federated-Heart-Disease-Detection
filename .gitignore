@@ -31,3 +31,6 @@ desktop.ini
 
 # Jupyter Notebook cache
 .ipynb_checkpoints/
+
+# Docker experimental outputs
+docker-output/
