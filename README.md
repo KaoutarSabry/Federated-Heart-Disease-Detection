@@ -896,10 +896,11 @@ docker cp cardiofed-server:/app/results/global_summary.csv .\results\global_summ
 
 Projet réalisé dans le cadre du Master d'Excellence ADIA.
 
-| Membre             | Contributions                                                                                                                                                                 |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Membre | Contributions |
+|---|---|
 | **Douaa En-nahli** | Préparation et prétraitement des données, développement de l'autoencodeur PyTorch, apprentissage fédéré avec Flower et FedAvg, évaluation du modèle et optimisation du seuil. |
-| **Kaoutar Sabry**  | Développement de l'interface Streamlit, intégration du modèle global, visualisations interactives, mise en place et intégration du déploiement Docker et Docker Compose.      |
+| **Kaoutar Sabry** | Développement de l'interface utilisateur Streamlit, intégration du modèle global et réalisation des visualisations interactives. |
+| **Aya Nil** | Mise en place et configuration du déploiement Docker et Docker Compose, conteneurisation de l'application et orchestration des différents services. |
 
 # 22. Avertissement
 
